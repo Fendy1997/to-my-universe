@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для моего Лисёнка</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    background: linear-gradient(135deg, #24172c, #563044, #a65e54);
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+/* Сцена */
+
+.envelope-scene {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1200px;
+}
+
+/* Конверт */
+
+.envelope {
+    position: relative;
+    width: min(420px, 90vw);
+    height: 285px;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    filter: drop-shadow(0 20px 25px rgba(0,0,0,.35));
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+    background: linear-gradient(145deg, #f0d9b9, #c6a17e);
+    border: 2px solid #b99470;
+    z-index: 1;
+}
+
+/* Письмо внутри */
+
+.letter-preview {
+    position: absolute;
+    width: 84%;
+    height: 240px;
+    left: 8%;
+    top: 10px;
+    background: #fff5df;
+    border-radius: 5px;
+    box-shadow: 0 0 15px rgba(0,0,0,.15);
+    transition: transform 1s ease;
+    z-index: 2;
+}
+
+/* Боковые складки */
+
+.envelope-left,
+.envelope-right {
+    position: absolute;
+    inset: 0;
+    background: #dfbd96;
+    z-index: 3;
+}
+
+.envelope-left {
+    clip-path: polygon(0 0, 52% 50%, 0 100%);
+}
+
+.envelope-right {
+    clip-path: polygon(100% 0, 48% 50%, 100% 100%);
+}
+
+/* Нижний клапан */
+
+.envelope-bottom {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, #e5c49f, #c69d77);
+    clip-path: polygon(0 100%, 50% 43%, 100% 100%);
+    z-index: 4;
+}
+
+/* Верхний клапан */
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, #f4dfc2, #d2ad88);
+    clip-path: polygon(0 0, 100% 0, 50% 57%);
+    transform-origin: top center;
+    transition: transform 1s ease;
+    z-index: 5;
+}
+
+/* Печать */
+
+.wax-seal {
+    position: absolute;
+    left: 50%;
+    top: 48%;
+    transform: translate(-50%, -50%);
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 35% 30%, #d77b77, #8d303c 75%);
+    border: 3px solid #a94c4c;
+    box-shadow: 0 4px 10px rgba(0,0,0,.3);
+    color: #ffe1d5;
+    font-size: 30px;
+    z-index: 6;
+    transition: opacity .4s ease;
+}
+
+/* Подсказка */
+
+.envelope-message {
+    position: absolute;
+    width: 100%;
+    top: 315px;
+    text-align: center;
+    color: #fff0df;
+    z-index: 7;
+}
+
+.envelope-message p:first-child {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.envelope-message p:last-child {
+    font-size: 13px;
+    opacity: .8;
+    font-style: italic;
+}
+
+.envelope:hover {
+    transform: translateY(-5px);
+}
+
+/* Открытие конверта */
+
+.envelope.opening .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.opening .wax-seal {
+    opacity: 0;
+}
+
+.envelope.opening .letter-preview {
+    transform: translateY(-180px);
+}
+
+.envelope.opened {
+    opacity: 0;
+    transform: scale(.8);
+    pointer-events: none;
+}
+
+/* Открытка */
+
+.postcard {
+    position: relative;
+    width: 100%;
+    max-width: 620px;
+    min-height: 440px;
+    padding: 45px 30px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: linear-gradient(145deg, #fff5df, #f1dfc2);
+    box-shadow: 0 20px 50px rgba(0,0,0,.35);
+    border: 1px solid #d9c19d;
+    display: none;
+    animation: postcardAppear 1.2s ease forwards;
+}
+
+.postcard.visible {
+    display: block;
+}
+
+@keyframes postcardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.postcard::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid #c9a77d;
+    pointer-events: none;
+}
+
+.decorations {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    color: #b77b79;
+    font-size: 20px;
+}
+
+.decoration {
+    position: absolute;
+    opacity: .65;
+}
+
+.decoration:nth-child(1) {
+    top: 12%;
+    left: 8%;
+}
+
+.decoration:nth-child(2) {
+    top: 22%;
+    right: 9%;
+}
+
+.decoration:nth-child(3) {
+    bottom: 18%;
+    left: 10%;
+}
+
+.decoration:nth-child(4) {
+    bottom: 12%;
+    right: 12%;
+}
+
+.content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+.fox-logo {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 18px;
+}
+
+h1 {
+    color: #895b52;
+    font-size: 30px;
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #a47769;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.message {
+    color: #72534c;
+    font-size: 17px;
+    line-height: 1.8;
+    margin: 20px auto;
+    max-width: 470px;
+}
+
+.small-heart {
+    margin-top: 25px;
+    color: #bd7779;
+    font-size: 36px;
+}
+
+.signature {
+    margin-top: 15px;
+    font-family: "Segoe Script", "Brush Script MT", cursive;
+    font-size: 27px;
+    font-style: italic;
+    color: #a66b70;
+    text-align: center;
+}
+
+/* Мобильная версия */
+
+@media (max-width: 480px) {
+    .postcard {
+        padding: 40px 22px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .message {
+        font-size: 15px;
+    }
+
+    .signature {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="envelope-scene">
+
+    <div class="envelope" id="envelope">
+        <div class="envelope-back"></div>
+        <div class="letter-preview"></div>
+        <div class="envelope-left"></div>
+        <div class="envelope-right"></div>
+        <div class="envelope-bottom"></div>
+        <div class="envelope-flap"></div>
+        <div class="wax-seal">♥</div>
+
+        <div class="envelope-message">
+            <p>Прикоснись, чтобы открыть</p>
+            <p>Внутри тебя ждёт кое-что особенное...</p>
+        </div>
+    </div>
+
+</div>
+
+<div class="postcard" id="postcard">
+
+    <div class="decorations">
+        <span class="decoration">🦊</span>
+        <span class="decoration">💋</span>
+        <span class="decoration">💋</span>
+        <span class="decoration">🦊</span>
+    </div>
+
+    <div class="content">
+
+        <svg class="fox-logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15 48 L25 8 L52 32 Q60 27 68 32 L95 8 L105 48 Q112 85 60 108 Q8 85 15 48Z" fill="#c77b51"/>
+            <path d="M25 20 L32 48 L49 37Z" fill="#f4c5a1"/>
+            <path d="M95 20 L88 48 L71 37Z" fill="#f4c5a1"/>
+            <path d="M22 54 Q60 38 98 54 Q100 85 60 100 Q20 85 22 54Z" fill="#fff0dc"/>
+            <circle cx="43" cy="60" r="4" fill="#49332e"/>
+            <circle cx="77" cy="60" r="4" fill="#49332e"/>
+            <path d="M55 73 Q60 68 65 73 Q60 82 55 73Z" fill="#49332e"/>
+            <path d="M60 80 Q53 88 46 82 M60 80 Q67 88 74 82" fill="none" stroke="#49332e" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+
+        <h1>Для моего Лисёнка</h1>
+
+        <div class="subtitle">
+            Маленькое послание<br>
+            для одной особенной девушки
+        </div>
+
+        <div class="message">
+            Здесь будет твоё особенное послание...
+        </div>
+
+        <div class="small-heart">♥</div>
+
+        <div class="signature">От Твоей Кисы</div>
+
+    </div>
+</div>
+
+<script>
+const envelope = document.getElementById("envelope");
+const postcard = document.getElementById("postcard");
+
+envelope.addEventListener("click", function () {
+    if (envelope.classList.contains("opening")) return;
+
+    envelope.classList.add("opening");
+
+    setTimeout(function () {
+        envelope.classList.add("opened");
+        postcard.classList.add("visible");
+    }, 1200);
+
+    setTimeout(function () {
+        envelope.style.display = "none";
+    }, 2000);
+});
+</script>
+
+</body>
+</html>
