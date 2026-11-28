@@ -1,407 +1,2288 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Для моего Лисёнка</title>
+<meta name="robots" content="noindex, nofollow">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 30px 15px;
-    background: linear-gradient(135deg, #24172c, #563044, #a65e54);
-    font-family: Georgia, serif;
-    overflow-x: hidden;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #171321, #35233d, #171321);
+  font-family: Georgia, serif;
+  overflow: hidden;
+  padding: 20px;
 }
 
-/* Сцена */
+/* ═════════ КОНВЕРТ ═════════ */
 
-.envelope-scene {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    perspective: 1200px;
+.envelope-wrapper {
+  position: relative;
+  width: 340px;
+  height: 230px;
+  cursor: pointer;
+  perspective: 1000px;
 }
-
-/* Конверт */
 
 .envelope {
-    position: relative;
-    width: min(420px, 90vw);
-    height: 285px;
-    cursor: pointer;
-    transform-style: preserve-3d;
-    filter: drop-shadow(0 20px 25px rgba(0,0,0,.35));
-    transition: opacity .8s ease, transform .8s ease;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #d9a66c;
+  border-radius: 5px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.4);
 }
 
-.envelope-back {
-    position: absolute;
-    inset: 0;
-    border-radius: 8px;
-    background: linear-gradient(145deg, #f0d9b9, #c6a17e);
-    border: 2px solid #b99470;
-    z-index: 1;
+.envelope::before {
+  content: "";
+  position: absolute;
+  bottom: 0; left: 0;
+  border-left: 170px solid #e8bd88;
+  border-right: 170px solid #e8bd88;
+  border-top: 120px solid transparent;
+  z-index: 3;
 }
 
-/* Письмо внутри */
-
-.letter-preview {
-    position: absolute;
-    width: 84%;
-    height: 240px;
-    left: 8%;
-    top: 10px;
-    background: #fff5df;
-    border-radius: 5px;
-    box-shadow: 0 0 15px rgba(0,0,0,.15);
-    transition: transform 1s ease;
-    z-index: 2;
+.envelope::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  border-left: 170px solid transparent;
+  border-right: 170px solid transparent;
+  border-top: 130px solid #c88d55;
+  transform-origin: top center;
+  transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+  z-index: 4;
+  backface-visibility: hidden;
 }
 
-/* Боковые складки */
-
-.envelope-left,
-.envelope-right {
-    position: absolute;
-    inset: 0;
-    background: #dfbd96;
-    z-index: 3;
+.envelope-wrapper.opening .envelope::after {
+  transform: rotateX(180deg);
 }
 
-.envelope-left {
-    clip-path: polygon(0 0, 52% 50%, 0 100%);
+.envelope-wrapper.opening {
+  animation: envelopeGoAway 0.6s ease 0.9s forwards;
 }
 
-.envelope-right {
-    clip-path: polygon(100% 0, 48% 50%, 100% 100%);
+@keyframes envelopeGoAway {
+  to { opacity: 0; transform: scale(0.8) translateY(30px); pointer-events: none; }
 }
-
-/* Нижний клапан */
-
-.envelope-bottom {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(160deg, #e5c49f, #c69d77);
-    clip-path: polygon(0 100%, 50% 43%, 100% 100%);
-    z-index: 4;
-}
-
-/* Верхний клапан */
-
-.envelope-flap {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(160deg, #f4dfc2, #d2ad88);
-    clip-path: polygon(0 0, 100% 0, 50% 57%);
-    transform-origin: top center;
-    transition: transform 1s ease;
-    z-index: 5;
-}
-
-/* Печать */
 
 .wax-seal {
-    position: absolute;
-    left: 50%;
-    top: 48%;
-    transform: translate(-50%, -50%);
-    width: 62px;
-    height: 62px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: radial-gradient(circle at 35% 30%, #d77b77, #8d303c 75%);
-    border: 3px solid #a94c4c;
-    box-shadow: 0 4px 10px rgba(0,0,0,.3);
-    color: #ffe1d5;
-    font-size: 30px;
-    z-index: 6;
-    transition: opacity .4s ease;
+  position: absolute;
+  width: 65px;
+  height: 65px;
+  background: #a83232;
+  border-radius: 50%;
+  top: 82px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f5d6b1;
+  font-size: 30px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.3);
 }
 
-/* Подсказка */
-
-.envelope-message {
-    position: absolute;
-    width: 100%;
-    top: 315px;
-    text-align: center;
-    color: #fff0df;
-    z-index: 7;
+.envelope-text {
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  bottom: -42px;
+  color: #f3dfc5;
+  font-size: 15px;
+  letter-spacing: 1px;
+  animation: pulseText 2s ease-in-out infinite;
 }
 
-.envelope-message p:first-child {
-    font-size: 17px;
-    margin-bottom: 10px;
+@keyframes pulseText {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
 }
 
-.envelope-message p:last-child {
-    font-size: 13px;
-    opacity: .8;
-    font-style: italic;
+/* ═════════ ЛЕТЯЩЕЕ ПИСЬМО ═════════ */
+
+.flying-letter {
+  position: fixed;
+  background: linear-gradient(135deg, #fdf6e8 0%, #f0e0c0 100%);
+  border: 1px solid #d6b98d;
+  border-radius: 4px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity, width, height, left, top;
 }
 
-.envelope:hover {
-    transform: translateY(-5px);
+.flying-letter .letter-heart {
+  font-size: 32px;
+  color: #c65b5b;
+  opacity: 0.75;
+  animation: heartbeat 1.5s infinite;
 }
 
-/* Открытие конверта */
-
-.envelope.opening .envelope-flap {
-    transform: rotateX(180deg);
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
 }
 
-.envelope.opening .wax-seal {
-    opacity: 0;
+/* ═════════ ПЕЧАТАЮЩИЙСЯ ТЕКСТ ═════════ */
+
+.type-char {
+  opacity: 0;
+  transition: opacity 0.15s ease-out;
 }
 
-.envelope.opening .letter-preview {
-    transform: translateY(-180px);
+.type-char.visible {
+  opacity: 1;
 }
 
-.envelope.opened {
-    opacity: 0;
-    transform: scale(.8);
-    pointer-events: none;
-}
-
-/* Открытка */
+/* ═════════ ОТКРЫТКА ═════════ */
 
 .postcard {
-    position: relative;
-    width: 100%;
-    max-width: 620px;
-    min-height: 440px;
-    padding: 45px 30px;
-    overflow: hidden;
-    border-radius: 8px;
-    background: linear-gradient(145deg, #fff5df, #f1dfc2);
-    box-shadow: 0 20px 50px rgba(0,0,0,.35);
-    border: 1px solid #d9c19d;
-    display: none;
-    animation: postcardAppear 1.2s ease forwards;
+  display: none;
+  position: relative;
+  z-index: 50;
+  width: min(90vw, 680px);
+  height: min(82vh, 580px);
+  min-height: 460px;
+  background: #f8edda;
+  border: 8px solid #d6b98d;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+  overflow: hidden;
 }
 
-.postcard.visible {
-    display: block;
+.postcard.show {
+  display: block;
+  animation: postcardAppear 0.15s ease;
+}
+
+.postcard.closing {
+  animation: postcardClose 0.4s ease forwards;
 }
 
 @keyframes postcardAppear {
-    from {
-        opacity: 0;
-        transform: translateY(50px) scale(.95);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
 }
 
-.postcard::before {
-    content: "";
-    position: absolute;
-    inset: 12px;
-    border: 1px solid #c9a77d;
-    pointer-events: none;
+@keyframes postcardClose {
+  to { opacity: 0; transform: scale(0.85); }
+}
+
+.pages {
+  position: absolute;
+  inset: 0;
+  perspective: 2000px;
+}
+
+.page {
+  position: absolute;
+  inset: 0;
+  padding: 40px 55px;
+  background: #f8edda;
+  border-radius: 3px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  backface-visibility: hidden;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 1.2s cubic-bezier(0.65, 0, 0.35, 1);
+  display: block;
+  text-align: center;
+  scroll-behavior: smooth;
+}
+
+.page::-webkit-scrollbar { width: 6px; }
+.page::-webkit-scrollbar-track { background: transparent; }
+.page::-webkit-scrollbar-thumb {
+  background: rgba(168, 94, 53, 0.3);
+  border-radius: 3px;
+}
+.page::-webkit-scrollbar-thumb:hover { background: rgba(168, 94, 53, 0.5); }
+
+.page:nth-child(1) { z-index: 3; }
+.page:nth-child(2) { z-index: 2; }
+.page:nth-child(3) { z-index: 1; }
+
+.page.flipped {
+  transform: rotateY(-180deg);
+  z-index: 0;
+}
+
+.page-content {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 .decorations {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    color: #b77b79;
-    font-size: 20px;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
 }
 
 .decoration {
-    position: absolute;
-    opacity: .65;
+  position: absolute;
+  font-size: 28px;
+  opacity: 0.75;
 }
 
-.decoration:nth-child(1) {
-    top: 12%;
-    left: 8%;
-}
+.decoration:nth-child(1) { top: 20px; left: 25px; }
+.decoration:nth-child(2) { top: 30px; right: 55px; }
+.decoration:nth-child(3) { bottom: 40px; left: 45px; }
+.decoration:nth-child(4) { bottom: 25px; right: 30px; }
 
-.decoration:nth-child(2) {
-    top: 22%;
-    right: 9%;
-}
+.fox { width: 135px; height: 120px; margin-bottom: 14px; }
+.kisa { width: 90px; height: 78px; display: block; margin: 0 auto 6px; }
 
-.decoration:nth-child(3) {
-    bottom: 18%;
-    left: 10%;
-}
-
-.decoration:nth-child(4) {
-    bottom: 12%;
-    right: 12%;
-}
-
-.content {
-    position: relative;
-    z-index: 1;
-    text-align: center;
-}
-
-.fox-logo {
-    width: 100px;
-    height: 100px;
-    margin: 0 auto 18px;
+.kisa-eye, .fox-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 80ms ease-in-out;
 }
 
 h1 {
-    color: #895b52;
-    font-size: 30px;
-    font-weight: normal;
-    margin-bottom: 12px;
+  color: #a85e35;
+  font-size: clamp(24px, 4.5vw, 32px);
+  margin-bottom: 14px;
+  line-height: 1.2;
 }
 
 .subtitle {
-    color: #a47769;
-    font-size: 16px;
-    line-height: 1.6;
-    margin-bottom: 25px;
+  color: #bd8055;
+  font-size: 17px;
+  margin-bottom: 20px;
+  font-style: italic;
 }
 
 .message {
-    color: #72534c;
-    font-size: 17px;
-    line-height: 1.8;
-    margin: 20px auto;
-    max-width: 470px;
+  color: #4a3830;
+  font-family: 'Caveat', Georgia, serif;
+  font-size: 23px;
+  line-height: 1.45;
+  letter-spacing: 0.2px;
+}
+
+.message p { margin-bottom: 14px; }
+.message p:last-child { margin-bottom: 0; }
+
+.signature {
+  color: #a85e35;
+  font-family: 'Caveat', Georgia, serif;
+  font-size: 24px;
+  margin-top: 18px;
 }
 
 .small-heart {
-    margin-top: 25px;
-    color: #bd7779;
-    font-size: 36px;
+  color: #c65b5b;
+  font-size: 26px;
+  margin-top: 12px;
+  animation: heartbeat 1.5s infinite;
 }
 
-.signature {
-    margin-top: 15px;
-    font-family: "Segoe Script", "Brush Script MT", cursive;
-    font-size: 27px;
-    font-style: italic;
-    color: #a66b70;
-    text-align: center;
+.fox-paw {
+  position: absolute;
+  bottom: 8px;
+  font-size: 52px;
+  filter: sepia(1) saturate(2) hue-rotate(335deg);
+  cursor: pointer;
+  z-index: 20;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  user-select: none;
+  opacity: 0.85;
 }
 
-/* Мобильная версия */
+.fox-paw:hover { transform: scale(1.18); opacity: 1; }
+.fox-paw.hidden { display: none; }
 
-@media (max-width: 480px) {
-    .postcard {
-        padding: 40px 22px;
-    }
+#nextPage { right: 18px; }
+#prevPage { left: 18px; }
 
-    h1 {
-        font-size: 25px;
-    }
+.fox-paw.center {
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
+}
 
-    .message {
-        font-size: 15px;
-    }
+.fox-paw.center:hover {
+  transform: translateY(-50%) scale(1.18);
+}
 
-    .signature {
-        font-size: 23px;
-    }
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(168, 94, 53, 0.12);
+  border: none;
+  color: #a85e35;
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s ease;
+}
+
+.close-btn:hover { background: rgba(168, 94, 53, 0.25); }
+
+.page-dots {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 25;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(168, 94, 53, 0.3);
+  transition: background 0.3s ease;
+}
+
+.dot.active { background: #a85e35; }
+
+/* ═════════ МУЛЬТЯШНЫЙ ЛИСЁНОК-БЕГУНОК ═════════ */
+
+.running-fox {
+  position: fixed;
+  left: 0; top: 0;
+  width: 110px;
+  height: 92px;
+  z-index: 9999;
+  pointer-events: none;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35));
+}
+
+.running-fox svg {
+  width: 100%; height: 100%;
+  overflow: visible;
+  animation: foxBodyBounce 0.28s ease-in-out infinite;
+}
+
+@keyframes foxBodyBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.running-fox .leg-back { animation: foxLegBack 0.28s ease-in-out infinite; }
+.running-fox .leg-front { animation: foxLegFront 0.28s ease-in-out infinite; }
+
+@keyframes foxLegBack {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-5px, -3px); }
+}
+
+@keyframes foxLegFront {
+  0%, 100% { transform: translate(5px, -3px); }
+  50% { transform: translate(0, 0); }
+}
+
+.running-fox .pointing-paw { display: none; }
+.running-fox.pointing svg { animation: none; }
+.running-fox.pointing .leg-back { animation: none; }
+.running-fox.pointing .leg-front { display: none; }
+
+.running-fox.pointing .pointing-paw {
+  display: block;
+  animation: pawPoke 0.9s ease-in-out infinite;
+  transform-origin: 72px 68px;
+}
+
+@keyframes pawPoke {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(4px, -3px); }
+}
+
+/* ═════════ ЧАСТИЦЫ ═════════ */
+
+.particle {
+  position: fixed;
+  z-index: 9997;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+  line-height: 1;
+}
+
+/* ═════════ ЖАРЕНЫЕ ЕЖИКИ ═════════ */
+
+.hedgehog {
+  position: fixed;
+  display: inline-block;
+}
+
+.hedgehog .hedgehog-fire {
+  position: absolute;
+  top: -0.45em;
+  right: -0.35em;
+  font-size: 0.55em;
+  animation: fireFlicker 0.25s ease-in-out infinite alternate;
+}
+
+@keyframes fireFlicker {
+  from { transform: scale(1) translateY(0) rotate(-3deg); opacity: 0.85; }
+  to   { transform: scale(1.2) translateY(-2px) rotate(3deg); opacity: 1; }
+}
+
+.hedgehog.running .hedgehog-body {
+  display: inline-block;
+  animation: hedgehogRun 0.12s ease-in-out infinite alternate;
+}
+
+@keyframes hedgehogRun {
+  from { transform: translateY(0) rotate(-8deg); }
+  to   { transform: translateY(-5px) rotate(8deg); }
+}
+
+/* ═════════ ЭКРАН ПАРОЛЯ ═════════ */
+
+.lock-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #171321, #35233d, #171321);
+  padding: 20px;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.lock-screen.unlocked {
+  opacity: 0;
+  transform: scale(1.08);
+  pointer-events: none;
+}
+
+.lock-card {
+  position: relative;
+  width: min(90vw, 380px);
+  background: #f8edda;
+  border: 6px solid #d6b98d;
+  border-radius: 16px;
+  padding: 62px 32px 32px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  text-align: center;
+  animation: lockCardAppear 0.6s ease;
+}
+
+@keyframes lockCardAppear {
+  from { opacity: 0; transform: translateY(20px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.lock-card.shake { animation: lockShake 0.5s ease; }
+
+@keyframes lockShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px) rotate(-2deg); }
+  40% { transform: translateX(10px) rotate(2deg); }
+  60% { transform: translateX(-8px) rotate(-1deg); }
+  80% { transform: translateX(8px) rotate(1deg); }
+}
+
+.lock-seal {
+  position: absolute;
+  top: -36px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 72px;
+  height: 72px;
+  background: #a83232;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+  color: #f5d6b1;
+  box-shadow: 0 6px 16px rgba(168, 50, 50, 0.45);
+  animation: lockSealPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes lockSealPulse {
+  0%, 100% { box-shadow: 0 6px 16px rgba(168, 50, 50, 0.45); transform: translateX(-50%) scale(1); }
+  50% { box-shadow: 0 6px 26px rgba(168, 50, 50, 0.7); transform: translateX(-50%) scale(1.05); }
+}
+
+.lock-title {
+  color: #a85e35;
+  font-family: 'Caveat', Georgia, serif;
+  font-size: 30px;
+  margin-bottom: 6px;
+  line-height: 1.1;
+}
+
+.lock-hint {
+  color: #bd8055;
+  font-size: 15px;
+  font-style: italic;
+  margin-bottom: 22px;
+}
+
+.lock-subhint {
+  color: #4a3830;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+#passwordInput {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid #d6b98d;
+  border-radius: 10px;
+  background: #fdf6e8;
+  color: #4a3830;
+  font-family: 'Caveat', Georgia, serif;
+  font-size: 26px;
+  text-align: center;
+  letter-spacing: 3px;
+  outline: none;
+  margin-bottom: 16px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#passwordInput:focus {
+  border-color: #a85e35;
+  box-shadow: 0 0 0 3px rgba(168, 94, 53, 0.15);
+}
+
+#passwordInput::placeholder {
+  color: #c9a980;
+  font-size: 22px;
+  letter-spacing: 1px;
+}
+
+.unlock-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #c88d55, #a85e35);
+  border: none;
+  border-radius: 10px;
+  color: #fdf6e8;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  font-family: Georgia, serif;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.unlock-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(168, 94, 53, 0.4);
+}
+
+.unlock-btn:active { transform: translateY(0); }
+
+.lock-error {
+  color: #c65b5b;
+  font-size: 14px;
+  margin-top: 14px;
+  min-height: 20px;
+  font-style: italic;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.lock-error.show { opacity: 1; }
+
+.envelope-wrapper.unlocked-appear {
+  animation: envelopeFadeIn 0.8s ease;
+}
+
+@keyframes envelopeFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ═════════ ЛИСЁНОК ПОДГЛЯДЫВАЕТ ═════════ */
+
+.peek-fox {
+  position: fixed;
+  z-index: 40;
+  pointer-events: none;
+  width: 110px;
+  height: 95px;
+  display: none;
+  opacity: 0;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.35));
+}
+
+.peek-fox svg { width: 100%; height: 100%; overflow: visible; }
+
+.peek-fox .p-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 80ms ease-in-out;
+}
+
+/* ═════════ КНОПКА «ЗАПЕЧАТАТЬ ОБРАТНО» ═════════ */
+
+.reseal-btn {
+  position: fixed;
+  left: 50%;
+  bottom: 30px;
+  transform: translateX(-50%) translateY(80px);
+  padding: 14px 28px;
+  background: linear-gradient(135deg, #c88d55, #a85e35);
+  border: none;
+  border-radius: 50px;
+  color: #fdf6e8;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(168, 94, 53, 0.5);
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease, box-shadow 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reseal-btn.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.reseal-btn:hover {
+  box-shadow: 0 12px 32px rgba(168, 94, 53, 0.7);
+  transform: translateX(-50%) translateY(-3px);
+}
+
+.reseal-icon { font-size: 18px; }
+
+/* ═════════ ФИНАЛЬНАЯ СЦЕНА ═════════ */
+
+.final-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  display: none;
+  background: linear-gradient(180deg, #1a1520 0%, #2a1f30 60%, #3a2a35 100%);
+  overflow: hidden;
+}
+
+.final-scene.show {
+  display: block;
+  animation: finalSceneIn 0.8s ease;
+}
+
+@keyframes finalSceneIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.room { position: absolute; inset: 0; }
+
+.room-wall {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 65%;
+  background: linear-gradient(180deg, #2a1f30, #3a2a35);
+}
+
+.room-floor {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 35%;
+  background: linear-gradient(180deg, #4a3530, #2a1a18);
+  box-shadow: inset 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.room-window {
+  position: absolute;
+  top: 15%; left: 10%;
+  width: 18%; height: 32%;
+  background: linear-gradient(180deg, #1a1530, #2a2050);
+  border: 6px solid #5a4035;
+  border-radius: 4px;
+  box-shadow: 0 0 60px rgba(120, 100, 200, 0.4);
+}
+
+.room-window::before {
+  content: "🌙";
+  position: absolute;
+  top: 10%; right: 15%;
+  font-size: 28px;
+  opacity: 0.9;
+}
+
+.room-window::after {
+  content: "✨";
+  position: absolute;
+  top: 40%; left: 20%;
+  font-size: 16px;
+  opacity: 0.7;
+}
+
+.room-lamp {
+  position: absolute;
+  top: 0; right: 15%;
+  width: 3px; height: 20%;
+  background: #5a4035;
+}
+
+.room-lamp::before {
+  content: "";
+  position: absolute;
+  bottom: -18px; left: 50%;
+  transform: translateX(-50%);
+  width: 50px; height: 30px;
+  background: radial-gradient(circle, rgba(255, 220, 150, 0.5), transparent 70%);
+  border-radius: 50%;
+}
+
+.room-lamp::after {
+  content: "";
+  position: absolute;
+  bottom: -10px; left: 50%;
+  transform: translateX(-50%);
+  width: 40px; height: 20px;
+  background: #d4a574;
+  border-radius: 50% 50% 40% 40%;
+}
+
+.room-rug {
+  position: absolute;
+  bottom: 8%; left: 50%;
+  transform: translateX(-50%);
+  width: 55%; height: 12%;
+  background: radial-gradient(ellipse, #7a4a3a, #4a2a22);
+  border-radius: 50%;
+  opacity: 0.7;
+}
+
+/* Плита со сковородкой */
+.room-stove {
+  position: absolute;
+  bottom: 30%;
+  right: 8%;
+  width: 85px;
+  height: 100px;
+  background: linear-gradient(180deg, #5a4a45, #3a2a25);
+  border-radius: 6px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+  z-index: 3;
+}
+
+.room-stove::before {
+  content: "";
+  position: absolute;
+  bottom: 10px; left: 10px; right: 10px;
+  height: 32px;
+  background: #2a1a18;
+  border: 2px solid #6a5550;
+  border-radius: 3px;
+  box-shadow: inset 0 0 12px rgba(255, 100, 50, 0.3);
+}
+
+.room-stove::after {
+  content: "";
+  position: absolute;
+  top: 6px; left: 50%;
+  transform: translateX(-50%);
+  width: 55px; height: 10px;
+  background: radial-gradient(ellipse, #4a3530, #2a1a18);
+  border-radius: 50%;
+}
+
+.pan {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 65px;
+  height: 24px;
+}
+
+.pan-body {
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 58px; height: 22px;
+  background: radial-gradient(ellipse at center, #3a3a3a 0%, #1a1a1a 70%);
+  border-radius: 50% 50% 45% 45%;
+  border: 2px solid #555;
+  box-shadow: inset 0 3px 8px rgba(0,0,0,0.7);
+}
+
+.pan-handle {
+  position: absolute;
+  bottom: 8px; right: -22px;
+  width: 26px; height: 6px;
+  background: #3a2a25;
+  border-radius: 3px;
+  transform: rotate(-8deg);
+}
+
+.pan-smoke {
+  position: absolute;
+  bottom: 18px; left: 50%;
+  transform: translateX(-50%);
+  width: 28px; height: 28px;
+  background: radial-gradient(circle, rgba(200, 200, 200, 0.4), transparent 70%);
+  border-radius: 50%;
+  animation: panSmoke 2s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes panSmoke {
+  0% { transform: translateX(-50%) translateY(0) scale(0.4); opacity: 0.6; }
+  100% { transform: translateX(-50%) translateY(-35px) scale(1.6); opacity: 0; }
+}
+
+.characters {
+  position: absolute;
+  bottom: 15%; left: 50%;
+  transform: translateX(-50%);
+  width: 100%; max-width: 600px;
+  height: 60%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 8%;
+}
+
+.char {
+  width: 120px; height: 160px;
+  opacity: 0;
+  transition: transform 2s cubic-bezier(0.4, 0, 0.2, 1), opacity 1s ease;
+}
+
+.char-lisa { transform: translateX(-200px) translateY(20px); }
+.char-kisa { transform: translateX(200px) translateY(20px); }
+
+.final-scene.approach .char-lisa {
+  opacity: 1;
+  transform: translateX(40px) translateY(0);
+}
+
+.final-scene.approach .char-kisa {
+  opacity: 1;
+  transform: translateX(-40px) translateY(0);
+}
+
+.final-scene.kiss .char-lisa {
+  transform: translateX(80px) translateY(0);
+  animation: kissLeanL 1.5s ease-in-out infinite;
+}
+
+.final-scene.kiss .char-kisa {
+  transform: translateX(-80px) translateY(0);
+  animation: kissLeanR 1.5s ease-in-out infinite;
+}
+
+@keyframes kissLeanL {
+  0%, 100% { transform: translateX(80px) translateY(0) rotate(0deg); }
+  50% { transform: translateX(80px) translateY(0) rotate(4deg); }
+}
+
+@keyframes kissLeanR {
+  0%, 100% { transform: translateX(-80px) translateY(0) rotate(0deg); }
+  50% { transform: translateX(-80px) translateY(0) rotate(-4deg); }
+}
+
+.final-heart {
+  position: absolute;
+  top: 30%; left: 50%;
+  transform: translateX(-50%) scale(0);
+  font-size: 48px;
+  opacity: 0;
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+  filter: drop-shadow(0 0 20px rgba(255, 100, 120, 0.8));
+  z-index: 5;
+}
+
+.final-heart.show {
+  transform: translateX(-50%) scale(1);
+  opacity: 1;
+  animation: heartFloat 2s ease-in-out infinite;
+}
+
+@keyframes heartFloat {
+  0%, 100% { transform: translateX(-50%) scale(1) translateY(0); }
+  50% { transform: translateX(-50%) scale(1.15) translateY(-10px); }
+}
+
+.final-caption {
+  position: absolute;
+  bottom: 5%; left: 50%;
+  transform: translateX(-50%);
+  color: #f3dfc5;
+  font-family: 'Caveat', Georgia, serif;
+  font-size: 32px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 1s ease 0.5s;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.final-caption.show { opacity: 1; }
+
+/* ═════════ КНОПКА «ВЕРНУТЬСЯ К КОНВЕРТУ» ═════════ */
+
+.back-to-envelope {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #c88d55, #a85e35);
+  border: 3px solid #f3dfc5;
+  color: #fdf6e8;
+  font-size: 26px;
+  cursor: pointer;
+  z-index: 10002;
+  box-shadow: 0 6px 20px rgba(168, 94, 53, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+
+.back-to-envelope.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-to-envelope:hover {
+  transform: translateY(-3px) scale(1.08);
+  box-shadow: 0 10px 28px rgba(168, 94, 53, 0.8);
+}
+
+.back-to-envelope:active {
+  transform: translateY(0) scale(0.95);
+}
+
+/* ═════════ МОБИЛЬНАЯ АДАПТАЦИЯ ═════════ */
+
+@media (max-width: 500px) {
+  .postcard {
+    width: 94vw;
+    height: 85vh;
+    min-height: 480px;
+    border-width: 5px;
+  }
+  .page { padding: 22px 18px; }
+  .fox { width: 100px; height: 90px; }
+  .message { font-size: 17px; line-height: 1.35; }
+  h1 { font-size: 24px; }
+  .fox-paw { font-size: 40px; bottom: 4px; }
+  .fox-paw.center { top: 50%; bottom: auto; }
+  #nextPage { right: 8px; }
+  #prevPage { left: 8px; }
+  .envelope-wrapper { transform: scale(0.85); }
+  .decoration { font-size: 22px; }
+  .running-fox { width: 80px; height: 67px; }
+  .lock-card { padding: 55px 22px 26px; }
+  .lock-title { font-size: 26px; }
+  #passwordInput { font-size: 22px; padding: 12px; }
+  .peek-fox { width: 80px; height: 70px; }
+  .reseal-btn { bottom: 20px; padding: 12px 22px; font-size: 14px; }
+  .char { width: 90px; height: 120px; }
+  .characters { padding: 0 5%; }
+  .final-caption { font-size: 24px; }
+  .back-to-envelope {
+    width: 50px;
+    height: 50px;
+    font-size: 22px;
+    bottom: 14px;
+    right: 14px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="envelope-scene">
-
-    <div class="envelope" id="envelope">
-        <div class="envelope-back"></div>
-        <div class="letter-preview"></div>
-        <div class="envelope-left"></div>
-        <div class="envelope-right"></div>
-        <div class="envelope-bottom"></div>
-        <div class="envelope-flap"></div>
-        <div class="wax-seal">♥</div>
-
-        <div class="envelope-message">
-            <p>Прикоснись, чтобы открыть</p>
-            <p>Внутри тебя ждёт кое-что особенное...</p>
-        </div>
-    </div>
-
+<!-- ЭКРАН ПАРОЛЯ -->
+<div class="lock-screen" id="lockScreen">
+  <div class="lock-card">
+    <div class="lock-seal">🔒</div>
+    <div class="lock-title">Это письмо запечатано</div>
+    <div class="lock-hint">Только для одного человека 🦊</div>
+    <div class="lock-subhint">Введи свою дату рождения</div>
+    <input type="text" id="passwordInput" placeholder="ДД.ММ.ГГГГ" maxlength="10" inputmode="numeric" autocomplete="off">
+    <button id="unlockBtn" class="unlock-btn">Открыть</button>
+    <div class="lock-error" id="lockError"></div>
+  </div>
 </div>
 
+<!-- КОНВЕРТ -->
+<div class="envelope-wrapper" id="envelope" style="display: none;">
+  <div class="envelope"></div>
+  <div class="wax-seal" id="seal">♥</div>
+  <div class="envelope-text">Нажми, чтобы открыть</div>
+</div>
+
+<!-- ОТКРЫТКА -->
 <div class="postcard" id="postcard">
 
-    <div class="decorations">
+  <button class="close-btn" id="closeBtn" title="Закрыть">↩</button>
+
+  <div class="pages">
+
+    <!-- СТРАНИЦА 1 — ОБЛОЖКА -->
+    <div class="page" id="page1">
+
+      <div class="decorations">
         <span class="decoration">🦊</span>
         <span class="decoration">💋</span>
         <span class="decoration">💋</span>
         <span class="decoration">🦊</span>
-    </div>
+      </div>
 
-    <div class="content">
+      <div class="page-content">
 
-        <svg class="fox-logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-            <path d="M15 48 L25 8 L52 32 Q60 27 68 32 L95 8 L105 48 Q112 85 60 108 Q8 85 15 48Z" fill="#c77b51"/>
-            <path d="M25 20 L32 48 L49 37Z" fill="#f4c5a1"/>
-            <path d="M95 20 L88 48 L71 37Z" fill="#f4c5a1"/>
-            <path d="M22 54 Q60 38 98 54 Q100 85 60 100 Q20 85 22 54Z" fill="#fff0dc"/>
-            <circle cx="43" cy="60" r="4" fill="#49332e"/>
-            <circle cx="77" cy="60" r="4" fill="#49332e"/>
-            <path d="M55 73 Q60 68 65 73 Q60 82 55 73Z" fill="#49332e"/>
-            <path d="M60 80 Q53 88 46 82 M60 80 Q67 88 74 82" fill="none" stroke="#49332e" stroke-width="2" stroke-linecap="round"/>
+        <svg class="fox" viewBox="0 0 200 170" xmlns="http://www.w3.org/2000/svg">
+          <path d="M35 65 L25 5 L75 35 Q100 20 125 35 L175 5 L165 65 Q185 100 165 130 Q145 160 100 160 Q55 160 35 130 Q15 100 35 65Z" fill="#d97832"/>
+          <path d="M39 53 L34 17 L66 42Z" fill="#f4b58b"/>
+          <path d="M161 53 L166 17 L134 42Z" fill="#f4b58b"/>
+          <ellipse cx="100" cy="105" rx="65" ry="48" fill="#f5d7b6"/>
+          <ellipse class="fox-eye" cx="72" cy="88" rx="7" ry="9" fill="#3c2923"/>
+          <ellipse class="fox-eye" cx="128" cy="88" rx="7" ry="9" fill="#3c2923"/>
+          <ellipse cx="100" cy="112" rx="11" ry="8" fill="#3c2923"/>
+          <path d="M100 120 Q90 137 78 125 M100 120 Q110 137 122 125" stroke="#75452f" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <ellipse cx="55" cy="110" rx="12" ry="7" fill="#ed9d91" opacity="0.7"/>
+          <ellipse cx="145" cy="110" rx="12" ry="7" fill="#ed9d91" opacity="0.7"/>
         </svg>
 
+        <!-- ✍️ ПИШИ ЗДЕСЬ: заголовок -->
         <h1>Для моего Лисёнка</h1>
 
+        <!-- ✍️ ПИШИ ЗДЕСЬ: подзаголовок -->
         <div class="subtitle">
-            Маленькое послание<br>
-            для одной особенной девушки
+          Самой важной девочке в моей жизни ❤️
         </div>
 
+        <!-- ✍️ ПИШИ ЗДЕСЬ: короткое вступление -->
+        <p class="message">
+          Прежде чем ты прочитаешь главное,<br>
+          просто знай: я очень рад, что ты есть в моей жизни
+          Ты моя Вселенная.
+        </p>
+
+        <div class="small-heart">♥</div>
+
+        <!-- ✍️ ПИШИ ЗДЕСЬ: подпись -->
+        <div class="signature">
+          <svg class="kisa" viewBox="0 0 200 170" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 60 L38 12 L80 42 Z" fill="#8a8a8a" stroke="#5a5a5a" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M150 60 L162 12 L120 42 Z" fill="#8a8a8a" stroke="#5a5a5a" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M54 55 L46 24 L72 42 Z" fill="#f4b8b8"/>
+            <path d="M146 55 L154 24 L128 42 Z" fill="#f4b8b8"/>
+            <ellipse cx="100" cy="100" rx="62" ry="55" fill="#a8a8a8"/>
+            <ellipse cx="100" cy="112" rx="48" ry="40" fill="#f5f0ea"/>
+            <path d="M85 55 Q90 68 88 78 M100 52 Q100 66 100 76 M115 55 Q110 68 112 78" stroke="#7a7a7a" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <ellipse class="kisa-eye" cx="72" cy="92" rx="9" ry="11" fill="#3c2923"/>
+            <ellipse class="kisa-eye" cx="128" cy="92" rx="9" ry="11" fill="#3c2923"/>
+            <circle cx="75" cy="88" r="3" fill="white"/>
+            <circle cx="131" cy="88" r="3" fill="white"/>
+            <path d="M100 108 L92 114 Q100 122 108 114 Z" fill="#e88a8a"/>
+            <path d="M100 118 Q90 130 78 122 M100 118 Q110 130 122 122" stroke="#6a5045" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <line x1="58" y1="108" x2="38" y2="104" stroke="#5a5a5a" stroke-width="2" stroke-linecap="round"/>
+            <line x1="58" y1="114" x2="38" y2="116" stroke="#5a5a5a" stroke-width="2" stroke-linecap="round"/>
+            <line x1="142" y1="108" x2="162" y2="104" stroke="#5a5a5a" stroke-width="2" stroke-linecap="round"/>
+            <line x1="142" y1="114" x2="162" y2="116" stroke="#5a5a5a" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="55" cy="112" rx="10" ry="6" fill="#f4b8b8" opacity="0.7"/>
+            <ellipse cx="145" cy="112" rx="10" ry="6" fill="#f4b8b8" opacity="0.7"/>
+          </svg>
+          <div>От Твоего Кисы</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- СТРАНИЦА 2 — ГЛАВНОЕ ПИСЬМО -->
+    <div class="page" id="page2">
+
+      <div class="decorations">
+        <span class="decoration">💋</span>
+        <span class="decoration">🦊</span>
+        <span class="decoration">🦊</span>
+        <span class="decoration">💋</span>
+      </div>
+
+      <div class="page-content">
+
+        <!-- ✍️ ПИШИ ЗДЕСЬ: заголовок -->
+        <h1>Ты для меня очень важна</h1>
+
         <div class="message">
-            Здесь будет твоё особенное послание...
+  <p>
+    Привет, моя славная девочка... ❤️
+Хочу поделиться с тобой тем, что я чувствую, и выразить это в этом маленьком конвертике... 😌
+Можно долго и бесконечно говорить о том, какая ты красивая, моя девочка: чудесная, восхитительная, женственная, нежная...
+  </p>
+  <p>
+   🌹❤️‍🔥
+Во-первых, хочу поблагодарить тебя за то, что ты делишься со мной своими мыслями, идеями, переживаниями.
+Да, бывали моменты, когда мы ссорились... Но всё это уже в прошлом.
+И всё у нас хорошо, моя маленькая. ❤️        Анастасия, ты для меня очень важный человек. Меня тянет к тебе... И мне очень хорошо с тобой.
+  </p>
+  <p>
+    Я просыпаюсь с мыслью о тебе, и это даёт мне утреннюю мотивацию начать день с улыбкой...
+
+В тебе мне нравится всё: как ты улыбаешься, поёшь, двигаешься в такт музыке...     Так хочется лежать с тобой по вечерам, смотреть вместе фильмы, вытирать твои слёзки после грустных моментов и смеяться вместе над смешными видео... ❤️
+
+  </p>
+  <p>
+    Ты утончённая девушка, которую нужно носить на руках... И я хочу это делать.🥰😘
+
+Хочу просыпаться с тобой и, не разбудив тебя, приготовить тебе самый лучший кофе с теми самыми конфетными орешками...
+
+Принести всё это тебе и ждать, когда ты проснёшься... ❤️
+  </p>
+  <p>
+    А после — прикоснуться к твоим волосам, сказать: «Привет, моя Вселенная... Доброе утро!» — и обнять тебя. ❣️
+
+Поцеловать в щёчку... ❤️ 
+И ещё я хочу принести тебе искренние и настоящие извинения за то, что порой бывал грубым и наговорил тогда всяких глупостей...
+
+Но не будем о плохом...
+И я очень сильно благодарен тебе за всё, что ты делаешь... Я замечаю многие моменты и благодарен судьбе за то, что встретил тебя. Целую очень сильно! ❤️❤️❤️
+
+Мне страшно потерять тебя. Прости, что я снова затрагиваю эту тему... Но я надеюсь, что со временем ты сможешь простить меня до конца.
+
+Я буду стремиться к тому, чтобы ты была уверена во мне, в моих словах и поступках. Чтобы мои действия подтверждали всё то, что я тебе говорю...
+
+Твой Егор. Навсегда... ❤️
+  </p>
+</div>
+        <!-- ✍️ ПИШИ ЗДЕСЬ: подпись -->
+        <div class="signature">Твой Киса 🐱</div>
+
+      </div>
+    </div>
+
+    <!-- СТРАНИЦА 3 — ФИНАЛ -->
+    <div class="page" id="page3">
+
+      <div class="decorations">
+        <span class="decoration">🦊</span>
+        <span class="decoration">💋</span>
+        <span class="decoration">💋</span>
+        <span class="decoration">🦊</span>
+      </div>
+
+      <div class="page-content">
+
+        <!-- ✍️ ПИШИ ЗДЕСЬ: заголовок -->
+        <h1>И ещё кое-что...</h1>
+
+        <div class="message">
+          <!-- ✍️ ПИШИ ЗДЕСЬ: финал, 2–3 строки -->
+          <p>
+            Надеюсь, тебе понравился такой маленький сюрпризик... Ты достойна гораздо большего, настоящего...
+
+Я хочу подарить тебе всего себя и окунуться в твои прелестные, словно космос, глаза...
+
+И если уж терять гравитацию, то только в твоих глазах... Навсегда твой! ❤️.<br>
+            
+          </p>
         </div>
 
         <div class="small-heart">♥</div>
 
-        <div class="signature">От Твоей Кисы</div>
+        <!-- ✍️ ПИШИ ЗДЕСЬ: финальная подпись -->
+        <div class="signature">Навсегда твой Киса 🐱</div>
 
+      </div>
     </div>
+
+  </div>
+
+  <div class="fox-paw hidden" id="prevPage">🐾</div>
+  <div class="fox-paw" id="nextPage">🐾</div>
+
+  <div class="page-dots">
+    <div class="dot active"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+
 </div>
 
+<!-- ПОДГЛЯДЫВАЮЩИЙ ЛИСЁНОК -->
+<div class="peek-fox" id="peekFox">
+  <svg viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg">
+    <path d="M28 35 L20 5 L45 28 Z" fill="#e8894a" stroke="#a85e35" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M92 35 L100 5 L75 28 Z" fill="#e8894a" stroke="#a85e35" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M30 30 L25 12 L40 28 Z" fill="#f4b58b"/>
+    <path d="M90 30 L95 12 L80 28 Z" fill="#f4b58b"/>
+    <ellipse cx="60" cy="60" rx="45" ry="38" fill="#e8894a"/>
+    <ellipse cx="60" cy="72" rx="28" ry="22" fill="#f5d7b6"/>
+    <ellipse class="p-eye" cx="42" cy="55" rx="7" ry="9" fill="#3c2923"/>
+    <ellipse class="p-eye" cx="78" cy="55" rx="7" ry="9" fill="#3c2923"/>
+    <circle cx="44" cy="52" r="2" fill="white"/>
+    <circle cx="80" cy="52" r="2" fill="white"/>
+    <ellipse cx="60" cy="72" rx="6" ry="4.5" fill="#3c2923"/>
+    <path d="M60 77 Q55 84 48 80 M60 77 Q65 84 72 80" stroke="#75452f" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <ellipse cx="32" cy="70" rx="8" ry="5" fill="#ed9d91" opacity="0.7"/>
+    <ellipse cx="88" cy="70" rx="8" ry="5" fill="#ed9d91" opacity="0.7"/>
+  </svg>
+</div>
+
+<!-- КНОПКА «ЗАПЕЧАТАТЬ ОБРАТНО» -->
+<button class="reseal-btn" id="resealBtn">
+  <span class="reseal-icon">🔒</span> Запечатать обратно
+</button>
+
+<!-- ФИНАЛЬНАЯ СЦЕНА -->
+<div class="final-scene" id="finalScene">
+  <div class="room">
+    <div class="room-wall"></div>
+    <div class="room-floor"></div>
+    <div class="room-window"></div>
+    <div class="room-lamp"></div>
+    <div class="room-rug"></div>
+    <div class="room-stove">
+      <div class="pan">
+        <div class="pan-body"></div>
+        <div class="pan-handle"></div>
+        <div class="pan-smoke"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="characters">
+    <div class="char char-lisa">
+      <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
+        <path d="M40 90 Q30 130 28 160 L92 160 Q90 130 80 90 Z" fill="#d97832"/>
+        <path d="M42 100 Q25 120 30 135" stroke="#e8894a" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M78 100 Q95 120 90 135" stroke="#e8894a" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M30 55 L25 15 L55 40 Q60 38 65 40 L95 15 L90 55 Q95 75 85 85 Q60 95 35 85 Q25 75 30 55 Z" fill="#d97832"/>
+        <path d="M32 50 L28 25 L48 42 Z" fill="#f4b58b"/>
+        <path d="M88 50 L92 25 L72 42 Z" fill="#f4b58b"/>
+        <ellipse cx="60" cy="68" rx="28" ry="22" fill="#f5d7b6"/>
+        <ellipse cx="48" cy="62" rx="4" ry="5" fill="#3c2923"/>
+        <ellipse cx="72" cy="62" rx="4" ry="5" fill="#3c2923"/>
+        <ellipse cx="60" cy="74" rx="5" ry="3.5" fill="#3c2923"/>
+        <path d="M60 77 Q56 82 52 79 M60 77 Q64 82 68 79" stroke="#75452f" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="42" cy="72" rx="6" ry="3.5" fill="#ed9d91" opacity="0.7"/>
+        <ellipse cx="78" cy="72" rx="6" ry="3.5" fill="#ed9d91" opacity="0.7"/>
+      </svg>
+    </div>
+
+    <div class="char char-kisa">
+      <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
+        <path d="M40 90 Q30 130 28 160 L92 160 Q90 130 80 90 Z" fill="#8a8a8a"/>
+        <path d="M52 90 L60 110 L68 90" fill="#f5f0ea"/>
+        <path d="M42 100 Q25 120 30 135" stroke="#a8a8a8" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M78 100 Q95 120 90 135" stroke="#a8a8a8" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M35 55 L28 15 L58 38 Q60 37 62 38 L92 15 L85 55 Q90 75 80 85 Q60 93 40 85 Q30 75 35 55 Z" fill="#a8a8a8"/>
+        <path d="M37 50 L33 26 L52 42 Z" fill="#f4b8b8"/>
+        <path d="M83 50 L87 26 L68 42 Z" fill="#f4b8b8"/>
+        <ellipse cx="60" cy="68" rx="26" ry="21" fill="#f5f0ea"/>
+        <path d="M52 46 Q54 56 53 62 M60 44 Q60 56 60 62 M68 46 Q66 56 67 62" stroke="#7a7a7a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="48" cy="64" rx="4" ry="5" fill="#3c2923"/>
+        <ellipse cx="72" cy="64" rx="4" ry="5" fill="#3c2923"/>
+        <path d="M60 72 L55 76 Q60 80 65 76 Z" fill="#e88a8a"/>
+        <path d="M60 80 Q56 85 52 82 M60 80 Q64 85 68 82" stroke="#6a5045" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <line x1="40" y1="74" x2="30" y2="72" stroke="#5a5a5a" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="40" y1="78" x2="30" y2="80" stroke="#5a5a5a" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="80" y1="74" x2="90" y2="72" stroke="#5a5a5a" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="80" y1="78" x2="90" y2="80" stroke="#5a5a5a" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="final-heart" id="finalHeart">❤️</div>
+  </div>
+
+  <div class="final-caption" id="finalCaption">
+    Навсегда твой — Киса  🐱 Целую тебя очень сильно и обнимаю
+  </div>
+</div>
+
+<!-- КНОПКА ВОЗВРАТА К КОНВЕРТУ -->
+<button class="back-to-envelope" id="backToEnvelope" title="Вернуться к конверту">✉️</button>
+
 <script>
-const envelope = document.getElementById("envelope");
-const postcard = document.getElementById("postcard");
+const envelope = document.getElementById('envelope');
+const postcard = document.getElementById('postcard');
+const pages = document.querySelectorAll('.page');
+const nextBtn = document.getElementById('nextPage');
+const prevBtn = document.getElementById('prevPage');
+const closeBtn = document.getElementById('closeBtn');
+const dots = document.querySelectorAll('.dot');
+const seal = document.getElementById('seal');
 
-envelope.addEventListener("click", function () {
-    if (envelope.classList.contains("opening")) return;
+let currentPage = 1;
+const totalPages = 3;
+let isFlipping = false;
+let typingTimer = null;
+let typingResolvers = {};
 
-    envelope.classList.add("opening");
+/* ═════════ ПАРОЛЬ ═════════ */
 
-    setTimeout(function () {
-        envelope.classList.add("opened");
-        postcard.classList.add("visible");
-    }, 1200);
+const SECRET_PASSWORD = "14051996";
 
-    setTimeout(function () {
-        envelope.style.display = "none";
-    }, 2000);
+const lockScreen = document.getElementById('lockScreen');
+const passwordInput = document.getElementById('passwordInput');
+const unlockBtn = document.getElementById('unlockBtn');
+const lockError = document.getElementById('lockError');
+const lockCard = document.querySelector('.lock-card');
+
+function tryUnlock() {
+  const raw = passwordInput.value.trim();
+  const digits = raw.replace(/\D/g, '');
+  const parts = raw.split(/[^\d]+/).filter(Boolean);
+  const candidates = [digits];
+
+  if (parts.length === 3) {
+    const [a, b, c] = parts;
+    if (a.length === 4 && c.length <= 2) {
+      candidates.push(c.padStart(2,'0') + b.padStart(2,'0') + a);
+    } else if (c.length === 4 && a.length <= 2) {
+      candidates.push(a.padStart(2,'0') + b.padStart(2,'0') + c);
+    }
+  }
+
+  if (candidates.includes(SECRET_PASSWORD)) {
+    lockError.classList.remove('show');
+    lockScreen.classList.add('unlocked');
+    envelope.style.display = 'block';
+    envelope.classList.add('unlocked-appear');
+    if (navigator.vibrate) navigator.vibrate([40, 30, 80]);
+    setTimeout(() => { lockScreen.style.display = 'none'; }, 800);
+  } else {
+    lockError.textContent = 'Не та дата... Попробуй ещё раз 🦊';
+    lockError.classList.add('show');
+    lockCard.classList.add('shake');
+    setTimeout(() => lockCard.classList.remove('shake'), 500);
+    passwordInput.value = '';
+    passwordInput.focus();
+    if (navigator.vibrate) navigator.vibrate(80);
+  }
+}
+
+unlockBtn.addEventListener('click', tryUnlock);
+passwordInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') tryUnlock();
 });
+setTimeout(() => passwordInput.focus(), 300);
+
+/* ═════════ РАЗБИВАЕМ ПЕЧАТЬ ═════════ */
+
+function shatterSeal() {
+  if (!seal || seal.dataset.shattered === 'true') return;
+  seal.dataset.shattered = 'true';
+
+  const rect = seal.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+
+  const clips = [
+    'polygon(50% 50%, 0% 0%, 45% 8%, 55% 0%)',
+    'polygon(50% 50%, 55% 0%, 78% 15%, 100% 0%)',
+    'polygon(50% 50%, 100% 0%, 92% 32%, 100% 55%)',
+    'polygon(50% 50%, 100% 55%, 88% 72%, 100% 100%)',
+    'polygon(50% 50%, 100% 100%, 62% 92%, 45% 100%)',
+    'polygon(50% 50%, 45% 100%, 22% 88%, 0% 100%)',
+    'polygon(50% 50%, 0% 100%, 0% 58%, 0% 40%)',
+    'polygon(50% 50%, 0% 40%, 12% 18%, 0% 0%)'
+  ];
+
+  clips.forEach((clip, i) => {
+    const shard = document.createElement('div');
+    shard.style.cssText = `
+      position: fixed;
+      left: ${rect.left}px;
+      top: ${rect.top}px;
+      width: ${rect.width}px;
+      height: ${rect.height}px;
+      background: #a83232;
+      border-radius: 50%;
+      clip-path: ${clip};
+      z-index: 999;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.45));
+      will-change: transform, opacity;
+    `;
+    document.body.appendChild(shard);
+
+    const angle = (i / clips.length) * Math.PI * 2 + (Math.random() - 0.5) * 0.6;
+    const dist = 70 + Math.random() * 110;
+    const dx = Math.cos(angle) * dist;
+    const dy = Math.sin(angle) * dist + 50 + Math.random() * 50;
+    const rot = (Math.random() - 0.5) * 720;
+
+    requestAnimationFrame(() => {
+      shard.style.transition = 'transform 1.4s cubic-bezier(0.4, 0, 0.8, 1), opacity 1.4s ease';
+      shard.style.transform = `translate(${dx}px, ${dy}px) rotate(${rot}deg) scale(0.35)`;
+      shard.style.opacity = '0';
+    });
+
+    setTimeout(() => shard.remove(), 1600);
+  });
+
+  seal.style.display = 'none';
+
+  for (let i = 0; i < 16; i++) {
+    const dust = document.createElement('div');
+    const size = 3 + Math.random() * 5;
+    dust.style.cssText = `
+      position: fixed;
+      left: ${cx}px;
+      top: ${cy}px;
+      width: ${size}px;
+      height: ${size}px;
+      background: ${i % 3 === 0 ? '#d94848' : '#a83232'};
+      border-radius: 50%;
+      z-index: 999;
+      pointer-events: none;
+      will-change: transform, opacity;
+    `;
+    document.body.appendChild(dust);
+
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 60 + Math.random() * 150;
+    const dx = Math.cos(angle) * dist;
+    const dy = Math.sin(angle) * dist + 30;
+
+    requestAnimationFrame(() => {
+      dust.style.transition = 'transform 1.6s cubic-bezier(0.3, 0, 0.7, 1), opacity 1.6s ease';
+      dust.style.transform = `translate(${dx}px, ${dy}px) scale(0)`;
+      dust.style.opacity = '0';
+    });
+
+    setTimeout(() => dust.remove(), 1800);
+  }
+
+  const flash = document.createElement('div');
+  flash.style.cssText = `
+    position: fixed;
+    left: ${cx - 70}px;
+    top: ${cy - 70}px;
+    width: 140px;
+    height: 140px;
+    background: radial-gradient(circle, rgba(255, 220, 120, 0.85), rgba(255, 180, 80, 0.3) 50%, transparent 70%);
+    border-radius: 50%;
+    z-index: 998;
+    pointer-events: none;
+    will-change: transform, opacity;
+  `;
+  document.body.appendChild(flash);
+
+  requestAnimationFrame(() => {
+    flash.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    flash.style.opacity = '0';
+    flash.style.transform = 'scale(2.2)';
+  });
+
+  setTimeout(() => flash.remove(), 600);
+}
+
+/* ═════════ ТЕКСТ ПЕЧАТАЕТСЯ САМ ═════════ */
+
+function prepareTyping(pageEl) {
+  if (pageEl.dataset.prepared === 'true') return;
+  pageEl.dataset.prepared = 'true';
+
+  const content = pageEl.querySelector('.page-content');
+  if (!content) return;
+
+  const walker = document.createTreeWalker(content, NodeFilter.SHOW_TEXT, null, false);
+  const textNodes = [];
+  let n;
+  while (n = walker.nextNode()) textNodes.push(n);
+
+  textNodes.forEach(textNode => {
+    const text = textNode.nodeValue;
+    if (!text) return;
+    const frag = document.createDocumentFragment();
+    for (const ch of text) {
+      const span = document.createElement('span');
+      span.className = 'type-char';
+      span.textContent = ch;
+      frag.appendChild(span);
+    }
+    textNode.parentNode.replaceChild(frag, textNode);
+  });
+}
+
+function playTyping(pageEl, onDone) {
+  if (pageEl.dataset.typed === 'true') {
+    if (onDone) onDone();
+    return;
+  }
+  pageEl.dataset.typed = 'true';
+
+  const content = pageEl.querySelector('.page-content');
+  if (!content) { if (onDone) onDone(); return; }
+
+  const chars = content.querySelectorAll('.type-char');
+  if (!chars.length) { if (onDone) onDone(); return; }
+
+  chars.forEach(c => c.classList.remove('visible'));
+
+  if (typingTimer) { clearInterval(typingTimer); typingTimer = null; }
+
+  const pageId = pageEl.id;
+  typingResolvers[pageId] = onDone || (() => {});
+
+  let i = 0;
+  const speed = chars.length > 200 ? 35 : 60;
+
+  typingTimer = setInterval(() => {
+    if (i >= chars.length) {
+      clearInterval(typingTimer);
+      typingTimer = null;
+      if (typingResolvers[pageId]) {
+        typingResolvers[pageId]();
+        delete typingResolvers[pageId];
+      }
+      return;
+    }
+    chars[i].classList.add('visible');
+
+    const rect = chars[i].getBoundingClientRect();
+    const pageRect = pageEl.getBoundingClientRect();
+    const threshold = pageRect.top + pageRect.height * 0.75;
+    if (rect.bottom > threshold) {
+      pageEl.scrollTop = pageEl.scrollTop + (rect.bottom - threshold) + 30;
+    }
+    i++;
+  }, speed);
+}
+
+function skipTyping(pageEl) {
+  if (!typingTimer) return;
+  clearInterval(typingTimer);
+  typingTimer = null;
+  pageEl.querySelectorAll('.type-char').forEach(c => c.classList.add('visible'));
+  const pageId = pageEl.id;
+  if (typingResolvers[pageId]) {
+    typingResolvers[pageId]();
+    delete typingResolvers[pageId];
+  }
+}
+
+function resetTyping(pageEl) {
+  pageEl.dataset.typed = '';
+  pageEl.querySelectorAll('.type-char.visible').forEach(c => c.classList.remove('visible'));
+}
+
+pages.forEach(page => {
+  prepareTyping(page);
+  page.addEventListener('click', () => skipTyping(page));
+});
+
+/* ═════════ ЛЕТЯЩЕЕ ПИСЬМО ═════════ */
+
+function flyLetter() {
+  const envRect = envelope.getBoundingClientRect();
+
+  const letter = document.createElement('div');
+  letter.className = 'flying-letter';
+
+  const startW = 180, startH = 120;
+  const startX = envRect.left + (envRect.width - startW) / 2;
+  const startY = envRect.top + (envRect.height - startH) / 2;
+
+  letter.style.left = startX + 'px';
+  letter.style.top = startY + 'px';
+  letter.style.width = startW + 'px';
+  letter.style.height = startH + 'px';
+  letter.innerHTML = '<span class="letter-heart">♥</span>';
+  document.body.appendChild(letter);
+
+  requestAnimationFrame(() => {
+    letter.style.transition =
+      'opacity 0.2s ease, ' +
+      'width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), ' +
+      'height 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), ' +
+      'left 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), ' +
+      'top 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)';
+    letter.style.opacity = '1';
+
+    const endW = Math.min(window.innerWidth * 0.9, 680);
+    const endH = Math.min(window.innerHeight * 0.82, 580);
+    const endX = (window.innerWidth - endW) / 2;
+    const endY = (window.innerHeight - endH) / 2;
+
+    letter.style.left = endX + 'px';
+    letter.style.top = endY + 'px';
+    letter.style.width = endW + 'px';
+    letter.style.height = endH + 'px';
+  });
+
+  setTimeout(() => { envelope.style.display = 'none'; }, 150);
+
+  setTimeout(() => {
+    letter.style.transition = 'opacity 0.3s ease';
+    letter.style.opacity = '0';
+    postcard.classList.add('show');
+    startParallax();
+
+    document.getElementById('page1').scrollTop = 0;
+    playTyping(document.getElementById('page1'), () => {
+      setTimeout(() => {
+        if (currentPage === 1) foxRunAndPoint('#nextPage');
+      }, 600);
+    });
+
+    setTimeout(() => letter.remove(), 400);
+  }, 400);
+}
+
+/* ═════════ ЧАСТИЦЫ ═════════ */
+
+function burstParticles() {
+  const hearts = ['💗', '💖', '💕', '💞', '❤️', '💝'];
+  const candies = ['🍬', '🍭', '🧁', '🍩', '🎀', '🍫'];
+  const allEmoji = hearts.concat(candies);
+  const total = 55;
+  const cx = window.innerWidth / 2;
+  const cy = window.innerHeight / 2;
+
+  for (let i = 0; i < total; i++) {
+    const el = document.createElement('div');
+    el.className = 'particle';
+    el.textContent = allEmoji[Math.floor(Math.random() * allEmoji.length)];
+
+    const size = 18 + Math.random() * 26;
+    el.style.fontSize = size + 'px';
+    el.style.left = cx + 'px';
+    el.style.top = cy + 'px';
+    document.body.appendChild(el);
+
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 200 + Math.random() * 450;
+    const dx = Math.cos(angle) * speed;
+    const dy = Math.sin(angle) * speed - 150;
+    const rot = (Math.random() - 0.5) * 1080;
+    const dur = 1.6 + Math.random() * 1.2;
+
+    requestAnimationFrame(() => {
+      el.style.transition = `transform ${dur}s cubic-bezier(0.15, 0.7, 0.4, 1), opacity ${dur}s ease-out`;
+      el.style.transform = `translate(${dx}px, ${dy + 300}px) rotate(${rot}deg) scale(${0.6 + Math.random() * 0.6})`;
+      el.style.opacity = '0';
+    });
+
+    setTimeout(() => el.remove(), dur * 1000 + 200);
+  }
+}
+
+/* ═════════ ЖАРЕНЫЕ ЕЖИКИ (при открытии конверта) ═════════ */
+
+function burstHedgehogs() {
+  const count = 7;
+  const cx = window.innerWidth / 2;
+  const cy = window.innerHeight / 2;
+
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('div');
+    el.className = 'particle hedgehog';
+    el.innerHTML = '<span class="hedgehog-body">🦔</span><span class="hedgehog-fire">🔥</span>';
+
+    const size = 34 + Math.random() * 20;
+    el.style.fontSize = size + 'px';
+    el.style.left = cx + 'px';
+    el.style.top = cy + 'px';
+    document.body.appendChild(el);
+
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 200 + Math.random() * 350;
+    const dx = Math.cos(angle) * speed;
+    const dy = Math.sin(angle) * speed - 220;
+    const rot = (Math.random() - 0.5) * 540;
+    const flyDur = 1.0 + Math.random() * 0.5;
+    const fallDur = 0.9 + Math.random() * 0.4;
+
+    requestAnimationFrame(() => {
+      el.style.transition = `transform ${flyDur}s cubic-bezier(0.2, 0.8, 0.4, 1)`;
+      el.style.transform = `translate(${dx}px, ${dy}px) rotate(${rot}deg)`;
+    });
+
+    setTimeout(() => {
+      const groundY = window.innerHeight - cy - 60;
+      el.style.transition = `transform ${fallDur}s cubic-bezier(0.6, 0, 0.8, 1)`;
+      el.style.transform = `translate(${dx * 1.15}px, ${groundY}px) rotate(${rot + (Math.random() - 0.5) * 360}deg)`;
+    }, flyDur * 1000);
+
+    setTimeout(() => {
+      const runDir = Math.random() > 0.5 ? 1 : -1;
+      const groundY = window.innerHeight - cy - 60;
+      el.classList.add('running');
+      el.style.transition = 'transform 1.6s ease-in, opacity 1.6s ease-in';
+      el.style.transform = `translate(${dx * 1.15 + runDir * (window.innerWidth + 100)}px, ${groundY}px)`;
+      el.style.opacity = '0';
+    }, (flyDur + fallDur) * 1000);
+
+    setTimeout(() => el.remove(), (flyDur + fallDur) * 1000 + 1800);
+  }
+}
+
+/* ═════════ ЕЖИКИ ИЗ СКОВОРОДКИ (в финале) ═════════ */
+
+function burstHedgehogsFromPan() {
+  const pan = document.querySelector('.pan-body');
+  if (!pan) return;
+
+  const rect = pan.getBoundingClientRect();
+  const startX = rect.left + rect.width / 2;
+  const startY = rect.top + rect.height / 2;
+  const count = 5;
+
+  for (let i = 0; i < count; i++) {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.className = 'particle hedgehog';
+      el.innerHTML = '<span class="hedgehog-body">🦔</span><span class="hedgehog-fire">🔥</span>';
+
+      const size = 28 + Math.random() * 12;
+      el.style.fontSize = size + 'px';
+      el.style.left = startX + 'px';
+      el.style.top = startY + 'px';
+      el.style.zIndex = '10002';
+      document.body.appendChild(el);
+
+      const jumpX = (Math.random() - 0.5) * 200 - 100;
+      const jumpY = -130 - Math.random() * 60;
+      const rot = (Math.random() - 0.5) * 720;
+      const jumpDur = 0.7 + Math.random() * 0.3;
+
+      requestAnimationFrame(() => {
+        el.style.transition = `transform ${jumpDur}s cubic-bezier(0.3, 0.5, 0.5, 1)`;
+        el.style.transform = `translate(${jumpX}px, ${jumpY}px) rotate(${rot}deg)`;
+      });
+
+      setTimeout(() => {
+        const floorY = window.innerHeight - startY - 80;
+        el.style.transition = 'transform 0.6s cubic-bezier(0.6, 0, 0.8, 1)';
+        el.style.transform = `translate(${jumpX * 1.2}px, ${floorY}px) rotate(${rot + (Math.random() - 0.5) * 360}deg)`;
+      }, jumpDur * 1000);
+
+      setTimeout(() => {
+        const runDir = Math.random() > 0.5 ? 1 : -1;
+        const floorY = window.innerHeight - startY - 80;
+        el.classList.add('running');
+        el.style.transition = 'transform 1.8s ease-in, opacity 1.8s ease-in';
+        el.style.transform = `translate(${jumpX * 1.2 + runDir * (window.innerWidth + 100)}px, ${floorY}px)`;
+        el.style.opacity = '0';
+      }, (jumpDur + 0.6) * 1000);
+
+      setTimeout(() => el.remove(), (jumpDur + 0.6) * 1000 + 2000);
+    }, i * 400);
+  }
+}
+
+/* ═════════ МОРГАНИЕ НА ОБЛОЖКЕ ═════════ */
+
+function blinkEyes() {
+  document.querySelectorAll('.fox-eye, .kisa-eye').forEach(e => e.style.transform = 'scaleY(0.08)');
+  setTimeout(() => {
+    document.querySelectorAll('.fox-eye, .kisa-eye').forEach(e => e.style.transform = 'scaleY(1)');
+  }, 170);
+}
+
+function scheduleFoxBlink() {
+  const delay = 2500 + Math.random() * 3000;
+  setTimeout(() => {
+    blinkEyes();
+    if (Math.random() < 0.25) setTimeout(blinkEyes, 280);
+    scheduleFoxBlink();
+  }, delay);
+}
+
+scheduleFoxBlink();
+
+/* ═════════ ПАРАЛЛАКС ═════════ */
+
+let parallaxActive = false;
+let parallaxTargetX = 0, parallaxTargetY = 0;
+let parallaxCurrentX = 0, parallaxCurrentY = 0;
+let parallaxLoopId = null;
+
+function parallaxLoop() {
+  parallaxCurrentX += (parallaxTargetX - parallaxCurrentX) * 0.12;
+  parallaxCurrentY += (parallaxTargetY - parallaxCurrentY) * 0.12;
+  postcard.style.transform = `perspective(1600px) rotateX(${parallaxCurrentX}deg) rotateY(${parallaxCurrentY}deg)`;
+  parallaxLoopId = requestAnimationFrame(parallaxLoop);
+}
+
+function startParallax() {
+  parallaxActive = true;
+  if (!parallaxLoopId) parallaxLoop();
+}
+
+function stopParallax() {
+  parallaxActive = false;
+  if (parallaxLoopId) {
+    cancelAnimationFrame(parallaxLoopId);
+    parallaxLoopId = null;
+  }
+  postcard.style.transform = '';
+  parallaxTargetX = parallaxTargetY = 0;
+  parallaxCurrentX = parallaxCurrentY = 0;
+}
+
+document.addEventListener('mousemove', (e) => {
+  if (window.matchMedia('(pointer: coarse)').matches) return;
+  if (!parallaxActive || isFlipping) return;
+  const cx = window.innerWidth / 2;
+  const cy = window.innerHeight / 2;
+  parallaxTargetY = ((e.clientX - cx) / cx) * 5;
+  parallaxTargetX = -((e.clientY - cy) / cy) * 5;
+});
+
+/* ═════════ ОТКРЫТИЕ КОНВЕРТА ═════════ */
+
+envelope.addEventListener('click', () => {
+  if (envelope.classList.contains('opening')) return;
+
+  shatterSeal();
+  if (navigator.vibrate) navigator.vibrate([60, 40, 120]);
+  burstParticles();
+  burstHedgehogs();
+  envelope.classList.add('opening');
+
+  setTimeout(() => flyLetter(), 1300);
+});
+
+/* ═════════ ПЕРЕЛИСТЫВАНИЕ ═════════ */
+
+function updateButtons() {
+  prevBtn.classList.toggle('hidden', currentPage === 1);
+  nextBtn.classList.toggle('hidden', currentPage === totalPages);
+  dots.forEach((d, i) => d.classList.toggle('active', i === currentPage - 1));
+
+  const isFirstPage = currentPage === 1;
+  nextBtn.classList.toggle('center', isFirstPage);
+  prevBtn.classList.toggle('center', isFirstPage);
+}
+
+function goTo(target) {
+  if (isFlipping || target === currentPage) return;
+  if (target < 1 || target > totalPages) return;
+
+  hidePeekFox();
+  peekLastScrollTop = 0;
+  document.querySelectorAll('.running-fox').forEach(el => el.remove());
+
+  isFlipping = true;
+
+  if (typingTimer) {
+    clearInterval(typingTimer);
+    typingTimer = null;
+    document.querySelectorAll('.type-char:not(.visible)').forEach(c => c.classList.add('visible'));
+  }
+
+  if (target > currentPage) {
+    for (let i = currentPage; i < target; i++) {
+      document.getElementById('page' + i).classList.add('flipped');
+    }
+  } else {
+    for (let i = target; i < currentPage; i++) {
+      document.getElementById('page' + i).classList.remove('flipped');
+    }
+  }
+
+  currentPage = target;
+  updateButtons();
+
+  const targetPage = document.getElementById('page' + target);
+  targetPage.scrollTop = 0;
+  playTyping(targetPage);
+
+  setTimeout(() => { isFlipping = false; }, 1250);
+}
+
+nextBtn.addEventListener('click', () => goTo(currentPage + 1));
+prevBtn.addEventListener('click', () => goTo(currentPage - 1));
+
+/* ═════════ ВОЗВРАТ К КОНВЕРТУ (крестик) ═════════ */
+
+closeBtn.addEventListener('click', () => {
+  if (isFlipping) return;
+  isFlipping = true;
+
+  hidePeekFox();
+  peekLastScrollTop = 0;
+  if (typingTimer) { clearInterval(typingTimer); typingTimer = null; }
+
+  postcard.classList.add('closing');
+
+  setTimeout(() => {
+    postcard.classList.remove('show', 'closing');
+    pages.forEach(p => {
+      p.classList.remove('flipped');
+      p.scrollTop = 0;
+      resetTyping(p);
+    });
+    currentPage = 1;
+    updateButtons();
+    envelope.style.display = 'block';
+    envelope.classList.remove('opening');
+    stopParallax();
+
+    if (seal) {
+      seal.style.display = '';
+      seal.dataset.shattered = '';
+    }
+
+    isFlipping = false;
+  }, 400);
+});
+
+/* ═════════ ЛИСЁНОК-БЕГУНОК ═════════ */
+
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+const FOX_SVG = `<svg viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg">
+  <path d="M22 62 Q5 58 5 40 Q8 30 20 35 Q25 42 28 55 Z" fill="#d97832" stroke="#a85e35" stroke-width="2"/>
+  <path d="M12 42 Q15 37 20 42" stroke="#f5d7b6" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <g class="leg-back"><ellipse cx="42" cy="82" rx="7" ry="10" fill="#c26828"/></g>
+  <ellipse cx="58" cy="62" rx="28" ry="20" fill="#e8894a"/>
+  <ellipse cx="55" cy="65" rx="18" ry="12" fill="#f5d7b6" opacity="0.5"/>
+  <g class="leg-front"><ellipse cx="75" cy="84" rx="7" ry="10" fill="#d97832"/></g>
+  <g class="pointing-paw">
+    <path d="M72 68 Q90 60 108 52" stroke="#d97832" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <circle cx="110" cy="51" r="6" fill="#d97832"/>
+    <circle cx="108" cy="49" r="2" fill="#c26828" opacity="0.7"/>
+    <ellipse cx="116" cy="50" rx="3" ry="1.8" fill="#d97832"/>
+  </g>
+  <ellipse cx="88" cy="42" rx="20" ry="18" fill="#e8894a"/>
+  <path d="M74 30 L69 8 L84 25 Z" fill="#e8894a" stroke="#a85e35" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M97 27 L107 8 L101 30 Z" fill="#e8894a" stroke="#a85e35" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M75 28 L72 14 L81 26 Z" fill="#f4b58b"/>
+  <path d="M98 27 L104 14 L100 28 Z" fill="#f4b58b"/>
+  <ellipse cx="95" cy="48" rx="13" ry="10" fill="#f5d7b6"/>
+  <ellipse cx="87" cy="38" rx="3.5" ry="4.5" fill="#3c2923"/>
+  <circle cx="88" cy="36.5" r="1.2" fill="white"/>
+  <ellipse cx="105" cy="45" rx="3" ry="2.5" fill="#3c2923"/>
+  <path d="M98 51 Q102 54 106 51" stroke="#75452f" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <ellipse cx="82" cy="50" rx="5" ry="3.5" fill="#ed9d91" opacity="0.7"/>
+</svg>`;
+
+function moveFoxTo(fox, x1, y1, x2, y2, duration) {
+  return new Promise(resolve => {
+    fox.style.transition = `transform ${duration}ms cubic-bezier(0.4, 0, 0.6, 1)`;
+    fox.style.transform = `translate(${x2}px, ${y2}px)`;
+    setTimeout(resolve, duration);
+  });
+}
+
+async function foxRunAndPoint(targetSelector) {
+  document.querySelectorAll('.running-fox').forEach(el => el.remove());
+
+  const fox = document.createElement('div');
+  fox.className = 'running-fox';
+  fox.innerHTML = FOX_SVG;
+  document.body.appendChild(fox);
+
+  let curX = -130;
+  let curY = window.innerHeight / 2 - 46;
+  fox.style.transform = `translate(${curX}px, ${curY}px)`;
+
+  await sleep(60);
+
+  const btn = document.querySelector(targetSelector);
+  if (!btn || btn.classList.contains('hidden') || !fox.parentNode) {
+    if (fox.parentNode) {
+      await moveFoxTo(fox, curX, curY, window.innerWidth + 130, curY, 700);
+      fox.remove();
+    }
+    return;
+  }
+
+  const r = btn.getBoundingClientRect();
+  const tipOffset = fox.offsetWidth * 0.96;
+  const targetX = r.left - tipOffset;
+  const targetY = r.top + r.height / 2 - fox.offsetHeight / 2;
+
+  await moveFoxTo(fox, curX, curY, targetX, targetY, 900);
+  if (!fox.parentNode) return;
+
+  await sleep(200);
+  if (!fox.parentNode) return;
+
+  fox.classList.add('pointing');
+  await sleep(4500);
+  if (!fox.parentNode) return;
+
+  fox.classList.remove('pointing');
+  await moveFoxTo(fox, targetX, targetY, window.innerWidth + 130, targetY, 800);
+  fox.remove();
+}
+
+/* ═════════ ЛИСЁНОК ПОДГЛЯДЫВАЕТ ═════════ */
+
+let peekFoxActive = false;
+let peekHideTimer = null;
+let peekBlinkTimer = null;
+let peekLastScrollTop = 0;
+
+function startPeekBlinking() {
+  if (peekBlinkTimer) clearTimeout(peekBlinkTimer);
+
+  const blink = () => {
+    const eyes = document.querySelectorAll('.peek-fox .p-eye');
+    eyes.forEach(e => e.style.transform = 'scaleY(0.1)');
+    setTimeout(() => {
+      eyes.forEach(e => e.style.transform = 'scaleY(1)');
+    }, 150);
+  };
+
+  const scheduleNext = () => {
+    const delay = 1800 + Math.random() * 2500;
+    peekBlinkTimer = setTimeout(() => {
+      if (!peekFoxActive) return;
+      blink();
+      if (Math.random() < 0.3) setTimeout(blink, 250);
+      scheduleNext();
+    }, delay);
+  };
+  scheduleNext();
+}
+
+function showPeekFox() {
+  const fox = document.getElementById('peekFox');
+  if (!fox || peekFoxActive) return;
+
+  const rect = postcard.getBoundingClientRect();
+  if (rect.width < 100) return;
+
+  peekFoxActive = true;
+
+  const sides = ['left', 'right', 'bottom'];
+  const side = sides[Math.floor(Math.random() * sides.length)];
+  const foxW = fox.offsetWidth || 110;
+  const foxH = fox.offsetHeight || 95;
+  const peekAmount = foxW * 0.5;
+
+  let x, y, dx, dy, rot;
+
+  if (side === 'left') {
+    const offsetY = rect.top + rect.height * (0.2 + Math.random() * 0.55);
+    x = rect.left - foxW * 0.25;
+    y = offsetY - foxH / 2;
+    dx = -(foxW * 0.75 - peekAmount);
+    dy = 0;
+    rot = 10 + Math.random() * 6;
+  } else if (side === 'right') {
+    const offsetY = rect.top + rect.height * (0.2 + Math.random() * 0.55);
+    x = rect.right - foxW * 0.75;
+    y = offsetY - foxH / 2;
+    dx = foxW * 0.75 - peekAmount;
+    dy = 0;
+    rot = -(10 + Math.random() * 6);
+  } else {
+    const offsetX = rect.left + rect.width * (0.2 + Math.random() * 0.55);
+    x = offsetX - foxW / 2;
+    y = rect.bottom - foxH * 0.75;
+    dx = 0;
+    dy = foxH * 0.75 - peekAmount;
+    rot = -4 + Math.random() * 8;
+  }
+
+  fox.style.left = x + 'px';
+  fox.style.top = y + 'px';
+  fox.style.display = 'block';
+  fox.style.opacity = '0';
+  fox.style.transform = 'translate(0, 0) rotate(0deg)';
+
+  requestAnimationFrame(() => {
+    fox.style.transition = 'transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease';
+    fox.style.opacity = '1';
+    fox.style.transform = `translate(${dx}px, ${dy}px) rotate(${rot}deg)`;
+  });
+
+  startPeekBlinking();
+  clearTimeout(peekHideTimer);
+  peekHideTimer = setTimeout(hidePeekFox, 1200);
+}
+
+function hidePeekFox() {
+  const fox = document.getElementById('peekFox');
+  if (!fox) return;
+
+  peekFoxActive = false;
+  clearTimeout(peekBlinkTimer);
+  peekBlinkTimer = null;
+
+  fox.style.transition = 'transform 0.5s ease-in, opacity 0.5s ease';
+  fox.style.opacity = '0';
+  fox.style.transform = 'translate(0, 0) rotate(0deg)';
+
+  setTimeout(() => {
+    if (!peekFoxActive) fox.style.display = 'none';
+  }, 500);
+}
+
+(function initPeekFox() {
+  const page2 = document.getElementById('page2');
+  if (!page2) return;
+
+  page2.addEventListener('scroll', () => {
+    if (typingTimer) return;
+    if (currentPage !== 2) return;
+
+    const scrollTop = page2.scrollTop;
+    const isScrollingDown = scrollTop > peekLastScrollTop;
+    peekLastScrollTop = scrollTop;
+
+    if (!isScrollingDown) return;
+    if (scrollTop < 60) return;
+
+    if (peekFoxActive) {
+      clearTimeout(peekHideTimer);
+      peekHideTimer = setTimeout(hidePeekFox, 1200);
+    } else {
+      showPeekFox();
+    }
+  });
+})();
+
+/* ═════════ КНОПКА «ЗАПЕЧАТАТЬ ОБРАТНО» + ФИНАЛ ═════════ */
+
+const resealBtn = document.getElementById('resealBtn');
+const finalScene = document.getElementById('finalScene');
+const finalHeart = document.getElementById('finalHeart');
+const finalCaption = document.getElementById('finalCaption');
+const backToEnvelopeBtn = document.getElementById('backToEnvelope');
+
+function showResealButton() {
+  if (currentPage === totalPages && postcard.classList.contains('show')) {
+    resealBtn.classList.add('show');
+  } else {
+    resealBtn.classList.remove('show');
+  }
+}
+
+const _origGoTo = goTo;
+goTo = function(target) {
+  _origGoTo(target);
+  setTimeout(showResealButton, 1300);
+};
+
+const _origUpdateButtons = updateButtons;
+updateButtons = function() {
+  _origUpdateButtons();
+  showResealButton();
+};
+
+resealBtn.addEventListener('click', () => {
+  resealBtn.classList.remove('show');
+  if (navigator.vibrate) navigator.vibrate([50, 30, 50, 30, 100]);
+
+  postcard.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+  postcard.style.opacity = '0';
+  postcard.style.transform = 'scale(0.9)';
+
+  setTimeout(() => {
+    postcard.style.display = 'none';
+    finalScene.classList.add('show');
+    backToEnvelopeBtn.classList.add('show');
+
+    setTimeout(() => {
+      finalScene.classList.add('approach');
+    }, 300);
+
+    setTimeout(() => {
+      burstHedgehogsFromPan();
+    }, 1600);
+
+    setTimeout(() => {
+      finalScene.classList.add('kiss');
+      finalHeart.classList.add('show');
+    }, 2600);
+
+    setTimeout(() => {
+      finalCaption.classList.add('show');
+    }, 3600);
+
+    setTimeout(() => {
+      if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+    }, 4500);
+  }, 800);
+});
+
+/* ═════════ КНОПКА «ВЕРНУТЬСЯ К КОНВЕРТУ» ═════════ */
+
+backToEnvelopeBtn.addEventListener('click', () => {
+  if (navigator.vibrate) navigator.vibrate(40);
+
+  finalScene.classList.remove('show', 'approach', 'kiss');
+  finalHeart.classList.remove('show');
+  finalCaption.classList.remove('show');
+  backToEnvelopeBtn.classList.remove('show');
+
+  document.querySelectorAll('.hedgehog').forEach(el => el.remove());
+
+  postcard.style.display = '';
+  postcard.style.opacity = '';
+  postcard.style.transform = '';
+  postcard.style.transition = '';
+  postcard.classList.remove('show', 'closing');
+
+  pages.forEach(p => {
+    p.classList.remove('flipped');
+    p.scrollTop = 0;
+    resetTyping(p);
+  });
+
+  currentPage = 1;
+  stopParallax();
+
+  envelope.style.display = 'block';
+  envelope.classList.remove('opening');
+
+  if (seal) {
+    seal.style.display = '';
+    seal.dataset.shattered = '';
+  }
+
+  isFlipping = false;
+  updateButtons();
+});
+
+/* ═════════ ИНИЦИАЛИЗАЦИЯ ═════════ */
+
+updateButtons();
 </script>
 
 </body>
